@@ -21,6 +21,7 @@
     </a>
     <nav class="site-nav" aria-label="Primary">
       <a href="./features.html" aria-current="page">Features</a>
+      <a href="./guide.html">Guide</a>
       <a href="./faq.html">FAQ</a>
       <a href="./support.html">Support</a>
       <a href="./privacy.html">Privacy</a>
@@ -66,11 +67,12 @@
 
     <h3>Models</h3>
     <ul>
-      <li>Pick a model per task (captions, critique and chat): Apple Intelligence on this Mac, a local model through Ollama or LM Studio, or Claude in the cloud with your own API key, kept in the Keychain.</li>
-      <li>An editable fallback order per task, limited to on-device and local models. If your pick isn't available, Latent says which model it used instead and why. It never falls back to the cloud.</li>
+      <li>Pick a model per task (captions, critique and chat): Apple Intelligence on this Mac, or a local model through Ollama or LM Studio.</li>
+      <li>If you choose a model that runs somewhere else, such as one on Ollama's servers or on another computer, Latent names it and asks before sending anything. The <a href="./privacy.html">privacy policy</a> explains the one case it can't detect.</li>
+      <li>An editable fallback order per task. If your pick isn't available, Latent says which model it used instead and why.</li>
       <li>Installed Ollama models are found automatically, and a short list of recommended vision models can be downloaded from Settings with progress shown.</li>
       <li>Built for local inference: generous timeouts, a cap on every reply so a model can't run on indefinitely, clear messages when a server isn't running or a model isn't installed, and retries that match how local models fail.</li>
-      <li>Anything that would send data to the cloud asks first, every time.</li>
+      <li>A fresh install uses Apple Intelligence for every task it can do on your Mac, so Latent works before you set up anything else.</li>
     </ul>
 
     <h3>Captions</h3>
@@ -82,6 +84,7 @@
     <h3>The library</h3>
     <ul>
       <li>A grid grouped by folder, sorted by name or date added, with search as you type across captions, tags, people, filenames, folders and Vision labels.</li>
+      <li>People: keep a list of the people you photograph in Settings and tag them on a photo by hand. Latent never recognises faces.</li>
       <li>An inspector with the caption and its history, editable tags, EXIF, what Vision saw, exact duplicates, and the latest critique with its posting priority.</li>
       <li>Similar shots: burst frames, near-duplicates and edits of the same photo, found by comparing Vision fingerprints on your Mac. Look in the photo's folder, the whole library, or every library you've cataloged, even ones on a disconnected drive. Each match shows how far apart the shots were taken.</li>
       <li>Space bar opens a Quick Look preview, arrow keys move through the grid, and <code>⌘F</code> jumps to search.</li>
@@ -94,7 +97,11 @@
       <li>Treat a folder as a cohesive set for an overview, grid harmony, a posting sequence and a strategy summary, or as a mixed selection.</li>
       <li>Optional alt text and five hashtags per photo, and an optional direction, such as a photographer's style to critique against.</li>
       <li>Screenshots and documents get a lighter review and are archived without hashtags. If Apple Vision mistakes a photograph for one, mark it as a photograph in the Library or on its critique and it gets a full review.</li>
-      <li>On-device and local models critique in two steps: they look at the photo first, then judge it from what they saw, with a shorter brief for small models. Claude gets the full critique in one step. The brief size can be set in Settings.</li>
+      <li>Critiques take two steps: the model looks at the photo first, then judges it from what it saw, with a shorter brief for small models. The brief size can be set in Settings.</li>
+      <li>A separate judge: one model looks at the photo and another decides the priority and plans the set from the written observations. Apple Intelligence judges by default where it's available, and you can choose another model. The judge is sent text only.</li>
+      <li>Escalate one frame: a thin or failed critique offers to redo just that photo with a model you choose, and any photo can be sent to another model from its menu.</li>
+      <li>Every critique names the model that made it, and the judge if a second model did the judging.</li>
+      <li>Two critique styles: Signature, written against the Leica M-Monochrom rendering and Fujifilm film simulations, and Neutral, which names no camera maker.</li>
       <li>Only new photos are critiqued by default. Latent tells you which photos a different model critiqued and lets you include them. A set is still judged as a whole using the earlier critiques, and when nothing is new it can update just the set.</li>
       <li>Re-critique a single photo from the Library or from its result card. If a model's reply can't be read, Latent says the critique failed and tries that photo again on the next run, instead of filing it as Archive.</li>
       <li>A readable <code>review.md</code> saved beside the photos, and a durable record in the catalog so the Library shows each photo's priority and critiques from different models can be compared.</li>
@@ -105,6 +112,9 @@
       <li>Ask questions of every library you've cataloged, or just the ones you choose. New libraries are included automatically.</li>
       <li>Answers stream in, grounded in your catalog records, with the photos they drew on shown beneath and the ones they cite highlighted.</li>
       <li>Libraries on a disconnected drive can still be asked about, from Latent's local index.</li>
+      <li>Finds photos described in other words: Latent also searches related words that occur in your catalog, on your Mac, and shows which ones it used. A year or the name of someone you've tagged narrows the search.</li>
+      <li>Sized to the model: a small on-device model gets fewer records and the most recent conversation; a large one gets more.</li>
+      <li>Click a source to see that photo in the Library.</li>
     </ul>
 
     <h3>Rename</h3>
@@ -138,18 +148,8 @@
     <p class="meta">CONSIDERED, NOT COMMITTED · NO DATES</p>
 
     <div class="card">
-      <h3>Smarter Chat</h3>
-      <p>Find photos by meaning as well as by words, fit more of your archive into each answer for smaller on-device models, and open a cited photo straight in the Library.</p>
-    </div>
-
-    <div class="card">
       <h3>A chat model that knows your archive</h3>
       <p>Fine-tune a local model on your own catalog, entirely on your Mac, and use it for Chat. Answers would still be grounded in the catalog records.</p>
-    </div>
-
-    <div class="card">
-      <h3>Mix models in a critique</h3>
-      <p>Let one model look at the photo and another judge it and plan the set, and offer to re-run a thin critique of a single photo on a stronger model, with your confirmation.</p>
     </div>
 
   </div>

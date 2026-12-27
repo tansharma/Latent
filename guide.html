@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide · Latent</title>
+<meta name="description" content="How to use Latent: choosing a folder and models, scanning, the Library, critique, chat, and what lives in the _catalog folder.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="./assets/favicon-64.png" sizes="64x64">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<link rel="stylesheet" href="./latent.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="wordmark" href="./index.html" aria-label="Latent home">
+      <span class="wordmark__text">LATENT</span>
+      <span class="wordmark__rule"></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="./features.html">Features</a>
+      <a href="./guide.html" aria-current="page">Guide</a>
+      <a href="./faq.html">FAQ</a>
+      <a href="./support.html">Support</a>
+      <a href="./privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="shell">
+
+    <p class="meta meta--accent">USER GUIDE</p>
+    <h1>Using Latent</h1>
+
+    <p>Latent is a macOS app for cataloging and critiquing your own photographs. It needs macOS 26 or later and an Apple Silicon Mac. This guide covers each part of the app in the order you are likely to meet it.</p>
+
+    <h2>Getting started</h2>
+    <p>Choose any folder of photos. It can be a whole drive, a year or a single shoot. Latent creates a <code>_catalog</code> folder inside the folder you choose, so the catalog travels with the photos if you move or copy them.</p>
+    <p>Latent only reads your photos. The one exception is Rename, which changes files only after you confirm it.</p>
+    <p>When the Library is empty, it shows a checklist with three steps:</p>
+    <ol>
+      <li>Choose a folder.</li>
+      <li>Get a captioning model ready.</li>
+      <li>Run a scan.</li>
+    </ol>
+
+    <h2>Choosing models</h2>
+    <p>Latent works with two kinds of model:</p>
+    <dl>
+      <dt>Apple Intelligence</dt>
+      <dd>Runs on this Mac. A fresh install uses it for every task it can do.</dd>
+      <dt>Local servers</dt>
+      <dd>Ollama and LM Studio, normally running on this Mac. If you choose a model that runs elsewhere, Latent asks before it sends anything.</dd>
+    </dl>
+    <p>In Settings you pick a provider for each of three tasks: Captioning, Critique and Chat.</p>
+    <div class="callout">
+      <p>If the provider you picked is unavailable, Latent falls back to another local model and tells you it has done so.</p>
+    </div>
+
+    <h2>Scanning</h2>
+    <p>A scan has three modes:</p>
+    <ul>
+      <li><strong>Catalog Only</strong> needs no model.</li>
+      <li><strong>Caption Only</strong> writes captions for your photos.</li>
+      <li><strong>Caption &amp; Catalog</strong> does both.</li>
+    </ul>
+    <p>A scan fingerprints each file, reads the camera details and runs Apple Vision on the Mac. It never reads location data.</p>
+    <p>Long jobs keep running while you use other panes of the app.</p>
+
+    <h2>The Library</h2>
+    <p>The Library is where you browse your photos. Search covers captions, tags, people and filenames. Press the space bar to preview a photo.</p>
+    <p>Select a photo to open the Inspector, which shows:</p>
+    <ul>
+      <li><strong>Caption.</strong> You can re-caption the photo with a model you choose. Earlier captions can be restored.</li>
+      <li><strong>Tags.</strong></li>
+      <li><strong>People.</strong> Add names in Settings &gt; People, then assign them to photos by hand. Latent never recognises faces.</li>
+      <li><strong>Camera details.</strong></li>
+      <li><strong>Similar shots.</strong></li>
+      <li><strong>Critique summary.</strong></li>
+    </ul>
+
+    <h2>Critique</h2>
+    <h3>Running a critique</h3>
+    <p>Pick a folder. Latent first measures contrast and sharpness, then critiques each photo. For a set of photos it also proposes a grid order and a posting order.</p>
+    <p>Each photo is given one of three priorities:</p>
+    <ul>
+      <li>Top Posting Candidate</li>
+      <li>Supporting Image</li>
+      <li>Archive / Study</li>
+    </ul>
+    <p>By default, only new photos are critiqued.</p>
+
+    <h3>Critique Style</h3>
+    <p>This setting changes how the critique is framed.</p>
+    <dl>
+      <dt>Signature</dt>
+      <dd>Photos are judged against Leica M-Monochrom rendering, and the critique names Fujifilm film simulations.</dd>
+      <dt>Neutral</dt>
+      <dd>No camera maker is named.</dd>
+    </dl>
+
+    <h3>Critique Judge</h3>
+    <p>A second model can do the judging, working from the first model's written observations. By default this is Apple Intelligence where it is available on your Mac; otherwise the model that looked at the photo judges as well. You can change this in Settings. The judge is sent text only, never photos.</p>
+
+    <h3>Escalate This Frame</h3>
+    <p>If a critique is thin or fails, Latent offers <strong>Escalate This Frame…</strong>. This redoes that one photo with a model you choose.</p>
+
+    <h2>Chat</h2>
+    <p>Chat answers questions about your catalog across all your libraries. Answers cite filenames. Click a source to see that photo in the Library.</p>
+    <p>Latent also searches for related words it finds in your catalog, and lists them under "Also searched for: …". Years and the names of known people in your question narrow the search.</p>
+
+    <h2>Rename and Exports</h2>
+    <h3>Rename</h3>
+    <p>Rename proposes names in the form <code>&lt;folder&gt;_NNN</code>. It asks before changing anything, and a rename can be undone.</p>
+
+    <h3>Exports</h3>
+    <p>Exports writes plain files into <code>_catalog</code> when you ask for them: <code>catalog.md</code>, <code>catalog.json</code> and chat context files.</p>
+
+    <h2>What lives in _catalog</h2>
+    <p>These files are the durable record of your library:</p>
+    <ul>
+      <li><code>catalog.jsonl</code></li>
+      <li><code>critiques.jsonl</code></li>
+      <li><code>vision.jsonl</code></li>
+      <li><code>hash_index.jsonl</code></li>
+      <li><code>rename_journal.jsonl</code></li>
+    </ul>
+    <p>They are append-only: Latent adds new records and does not overwrite old ones. Paths in them are relative to the folder you chose. They contain no usernames and no location data.</p>
+    <p>The app's search index is a disposable cache and is not the record. If it ever seems wrong, go to Settings &gt; Library &gt; Rebuild Index to rebuild it from the files above.</p>
+
+    <h2>Privacy</h2>
+    <p>Nothing leaves your Mac unless you have set up a model that runs somewhere else, and Latent asks before it uses one. Every model receives a copy of the photo reduced to 1024 pixels with its metadata removed. For the full details, read the <a href="./privacy.html">privacy policy</a>.</p>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="shell">
+    <p>Latent: a photo catalog and critique app for the Mac, local first.</p>
+    <p>© 2026 Tanay Sharma. <a href="./index.html">Home</a> · <a href="./features.html">Features</a> · <a href="./privacy.html">Privacy</a> · <a href="./support.html">Support</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

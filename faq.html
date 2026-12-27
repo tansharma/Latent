@@ -21,6 +21,7 @@
     </a>
     <nav class="site-nav" aria-label="Primary">
       <a href="./features.html">Features</a>
+      <a href="./guide.html">Guide</a>
       <a href="./faq.html" aria-current="page">FAQ</a>
       <a href="./support.html">Support</a>
       <a href="./privacy.html">Privacy</a>
@@ -47,14 +48,14 @@
     <details>
       <summary>What does it need to run?</summary>
       <div class="answer">
-        <p>A Mac running macOS 26 or later, ideally with Apple Silicon. Captioning with Apple Intelligence needs Apple Silicon and Apple Intelligence turned on, and describing images with it on-device needs macOS 27. Without it, a local model through Ollama or LM Studio works just as well, and everything else in the app (scanning, Apple Vision, the Library, rename, metrics) needs no model at all.</p>
+        <p>A Mac with Apple Silicon running macOS 26 or later. Captioning with Apple Intelligence needs Apple Intelligence turned on, and describing images with it on-device needs macOS 27. Without it, a local model through Ollama or LM Studio works just as well, and everything else in the app (scanning, Apple Vision, the Library, rename, metrics) needs no model at all.</p>
       </div>
     </details>
 
     <details>
       <summary>Do I need an account?</summary>
       <div class="answer">
-        <p>No. There's no sign-up and no Latent server. The only credential Latent ever holds is a Claude API key, and only if you choose to add one. It's kept in your Mac's Keychain.</p>
+        <p>No. There's no sign-up and no Latent server. Latent doesn't ask for a password or an API key.</p>
       </div>
     </details>
 
@@ -70,21 +71,21 @@
     <details>
       <summary>Which AI does Latent use?</summary>
       <div class="answer">
-        <p>The one you pick, per task. Captions, critique and chat can each use Apple Intelligence on your Mac, a local model served by Ollama or LM Studio, or Claude in the cloud with your own API key. You set a fallback order for each task, and that order only ever contains on-device and local models.</p>
+        <p>The one you pick, per task. Captions, critique and chat can each use Apple Intelligence on your Mac, or a local model served by Ollama or LM Studio. You set a fallback order for each task.</p>
       </div>
     </details>
 
     <details>
-      <summary>Will it ever send my photos to the cloud without asking?</summary>
+      <summary>Will it ever send my photos to the cloud?</summary>
       <div class="answer">
-        <p>No. Nothing leaves your Mac unless you've chosen a cloud model for a task and then confirmed the run when Latent asks. If your local model is unavailable, Latent tells you and stops. It does not quietly switch to the cloud.</p>
+        <p>Not unless you set that up yourself. Latent offers no cloud models of its own. Apple Intelligence runs on your Mac, and so do Ollama and LM Studio models, unless you've set one up that runs somewhere else. Latent never picks one of those itself, and asks before it uses one you chose. The exception is LM Studio's LM Link, which Latent can't detect; the <a href="./privacy.html">privacy policy</a> explains it. If no model is available, Latent tells you and stops.</p>
       </div>
     </details>
 
     <details>
       <summary>What does a model actually see?</summary>
       <div class="answer">
-        <p>A copy of the photo downscaled to at most 1024 pixels on the long edge, with all its metadata stripped, plus a short prompt. That holds for every model, including the ones running on your Mac. Your original files are never uploaded or modified by captioning or critique.</p>
+        <p>A copy of the photo downscaled to at most 1024 pixels on the long edge, with all its metadata stripped, plus a prompt with some details from your catalog, which the <a href="./privacy.html">privacy policy</a> lists. That holds for every model, including the ones running on your Mac. Your original files are never uploaded or modified by captioning or critique.</p>
       </div>
     </details>
 
@@ -106,6 +107,20 @@
       <summary>How does Latent find similar shots?</summary>
       <div class="answer">
         <p>When Apple Vision analyses a photo it records a compact fingerprint of what the image looks like. Similar shots compares fingerprints on your Mac, with no model involved, and lists photos that look nearly the same: burst frames, near-duplicates, or an edit filed in another folder. You choose whether to look in the photo's folder, the whole library, or every library you've cataloged.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Does Latent recognise faces?</summary>
+      <div class="answer">
+        <p>No. Latent doesn't detect, count or match faces. You can keep a list of people in Settings and tag them on a photo yourself. The list stays on your Mac; a name is written to a catalog only when you tag that person in a photo there.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Does Latent check for updates or contact the developer?</summary>
+      <div class="answer">
+        <p>No. Latent has no server and never checks for updates by itself. Help &gt; Check for Updates opens the releases page in your browser, and the other Help items open pages of this site the same way.</p>
       </div>
     </details>
 
@@ -137,7 +152,7 @@
     <details>
       <summary>Can Latent damage my photos?</summary>
       <div class="answer">
-        <p>Only rename touches your files, and only after you've reviewed every proposed change and confirmed it. Each rename is written to a journal before it happens, so an interrupted run can be recovered and any run can be undone. Captioning, Vision and critique only read your photos.</p>
+        <p>Only rename touches your files, and only after you've reviewed every proposed change and confirmed it. Each rename is written to a journal before it happens, so an interrupted run can be recovered and the last run can be undone. Captioning, Vision and critique only read your photos.</p>
       </div>
     </details>
 

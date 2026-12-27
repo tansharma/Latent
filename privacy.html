@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy · Latent</title>
-<meta name="description" content="Latent has no account, no server and no analytics. Your catalog lives on your own drive, and nothing leaves your Mac unless you choose a cloud model and confirm it.">
+<meta name="description" content="Latent has no account, no server and no analytics. Your catalog lives on your own drive, and the AI models it uses run on your Mac unless you set one up elsewhere.">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="./assets/favicon-64.png" sizes="64x64">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
@@ -21,6 +21,7 @@
     </a>
     <nav class="site-nav" aria-label="Primary">
       <a href="./features.html">Features</a>
+      <a href="./guide.html">Guide</a>
       <a href="./faq.html">FAQ</a>
       <a href="./support.html">Support</a>
       <a href="./privacy.html" aria-current="page">Privacy</a>
@@ -31,12 +32,12 @@
 <main id="main">
   <div class="shell">
 
-    <p class="meta meta--accent">LAST UPDATED · 30 SEP 2026</p>
+    <p class="meta meta--accent">LAST UPDATED · 27 DEC 2026</p>
     <h1>Privacy Policy</h1>
-    <p class="lede">Latent has no account system, no server of its own, and no analytics. Your photos and your catalog stay on your Mac and your own drives. Something leaves the device only when you have chosen a cloud model for a task and confirmed the run.</p>
+    <p class="lede">Latent has no account system, no server of its own, and no analytics. Your photos and your catalog stay on your Mac and your own drives. Nothing leaves your Mac unless you have set up a model that runs somewhere else, and Latent asks before it uses one. The one case it can't detect, LM Studio's LM Link, is described below.</p>
 
     <div class="callout">
-      <p><strong>The short version.</strong> Latent catalogs your photos into files on your own drive. Apple Intelligence, Apple Vision and local models run on your Mac. If you choose Claude for a task, Latent asks before each run and then sends only a downscaled, metadata-stripped copy of each photo, or for chat and set critiques only text from your catalog, directly to Anthropic using your own API key. The developer never receives any of it.</p>
+      <p><strong>The short version.</strong> Latent catalogs your photos into files on your own drive. Apple Intelligence, Apple Vision and local models run on your Mac. Latent offers no cloud models of its own, and the developer never receives any of your data.</p>
     </div>
 
     <h2>Who this covers</h2>
@@ -51,7 +52,7 @@
       </div>
       <div class="row">
         <dt>The catalog</dt>
-        <dd>A <code>_catalog/</code> folder inside the Root you choose, on the same drive as your photos: file fingerprints, captions, tags, a subset of EXIF (camera, lens, ISO, focal length, film simulation, capture time), Apple Vision results and critiques. Paths are relative to the Root. No usernames, machine identifiers or location data are written to it.</dd>
+        <dd>A <code>_catalog/</code> folder inside the Root you choose, on the same drive as your photos: file fingerprints, captions, tags, the names of people you choose to tag in a photo, a subset of EXIF (camera, lens, ISO, focal length, film simulation, capture time), Apple Vision results and critiques. Paths are relative to the Root. No usernames, machine identifiers or location data are written to it.</dd>
       </div>
       <div class="row">
         <dt>Critique reviews and exports</dt>
@@ -66,31 +67,33 @@
         <dd>Your preferences and the folder permissions you grant are stored locally on your Mac.</dd>
       </div>
       <div class="row">
-        <dt>A Claude API key</dt>
-        <dd>Only if you add one. Stored in your Mac's Keychain, never in a preferences file, a log or an error message.</dd>
+        <dt>Your list of people</dt>
+        <dd>Only if you add names in Settings. Kept in Latent's preferences on your Mac and never written to a drive. A name enters a catalog only when you tag that person in a photo.</dd>
       </div>
     </dl>
 
     <h2>When Latent connects to anything</h2>
-    <p>Latent makes network requests only to the model services you configure for a task, and to your local Ollama when you download a model.</p>
+    <p>Latent makes network requests only to the model services you configure for a task, and to your local Ollama when you download a model. It never checks for updates: the Help menu's items open pages in your browser.</p>
 
     <h3>Apple Intelligence and Apple Vision</h3>
     <p>Run on your Mac through Apple's on-device frameworks. Latent makes no network request for them.</p>
 
     <h3>Local models (Ollama, LM Studio)</h3>
-    <p>Latent talks to these over your Mac's loopback address (<code>localhost</code>). The request doesn't leave the machine unless you have deliberately pointed Latent at a server elsewhere.</p>
+    <p>Latent talks to these over your Mac's loopback address (<code>localhost</code>). The request doesn't leave the machine unless you have deliberately pointed Latent at a server elsewhere, or chosen a model that Ollama runs on its own servers. Latent asks first in both cases.</p>
 
-    <h3>Claude (optional, off unless you choose it)</h3>
-    <p>If you add a Claude API key and choose Claude for a task, Latent shows a "data leaves your device" confirmation before the run. After you confirm, it sends requests directly from your Mac to Anthropic's API:</p>
+    <h3>What each model is given</h3>
     <ul>
-      <li><strong>Captions and critique</strong>: a copy of each photo downscaled to at most 1024 pixels on the long edge with all metadata stripped, a prompt, and hints from the catalog: the folder name, Apple Vision's labels and any text it recognised, and for critique the camera settings and Latent's own sharpness and contrast measurements.</li>
-      <li><strong>Set critique</strong>: when a folder is critiqued as a set, the per-photo critiques as text, including earlier ones Latent reuses. "Update set only" sends only this text, with no images.</li>
-      <li><strong>Chat</strong>: your question and the matching catalog records as text (captions, tags, filenames). No images.</li>
+      <li><strong>Captions</strong>: a copy of the photo downscaled to at most 1024 pixels on the long edge with all metadata stripped, a prompt, and Apple Vision's labels and any text it recognised.</li>
+      <li><strong>Critique</strong>: the same reduced copy, a prompt, the filename, the camera settings, Latent's own measurements of the image (such as sharpness and contrast), Apple Vision's labels, aesthetics score and any text it recognised, any direction you typed for the critique, and your answer if Latent asked whether softness was intentional.</li>
+      <li><strong>Critique judge</strong>: text only. What the first model wrote about each photo, with the filename, the camera settings, Latent's measurements, any direction you typed and your answer about softness.</li>
+      <li><strong>Set critique</strong>: text only. The filenames and per-photo critiques of the set, including earlier ones Latent reuses.</li>
+      <li><strong>Chat</strong>: text only. Your question, earlier messages in the conversation, and the matching catalog records: library and folder names, filenames, year, event, captions, tags, and the names of people you have tagged in those photos.</li>
     </ul>
-    <p>Latent never switches to Claude on its own. If an on-device or local model is unavailable, it tells you rather than escalating to the cloud. What Anthropic does with API requests is governed by <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a> and the terms of your own API account.</p>
+    <p>Latent offers no cloud models of its own. Two kinds of model you can set up yourself don't run on your Mac: models in Ollama that run on Ollama's servers (their names usually end in <code>:cloud</code> or <code>-cloud</code>), and an Ollama or LM Studio server on another computer. Those receive what is listed here. Latent never picks a hosted model itself and never falls back to another computer. If you choose one, Latent names it and where your data would go, and asks before each run. In Chat it asks once for each model until you quit or switch library.</p>
+    <p>LM Studio's LM Link can run a model on another of your computers while it appears to be on this Mac. Latent can't tell when that happens, so it can't ask.</p>
 
     <div class="callout">
-      <p><strong>Every model gets the same reduced copy.</strong> The 1024-pixel, metadata-stripped rule applies to on-device and local models too, not just the cloud. Full-resolution originals are only ever read on your Mac, for EXIF and for the sharpness and contrast measurements Latent computes itself.</p>
+      <p><strong>Every model gets the same reduced copy.</strong> The 1024-pixel, metadata-stripped rule applies wherever the model runs, even on your Mac. Full-resolution originals are only ever read on your Mac, for EXIF and for the sharpness and contrast measurements Latent computes itself.</p>
     </div>
 
     <h3>Downloading local models</h3>
@@ -106,6 +109,7 @@
       <li>No Latent account, so no email address, password or profile is collected.</li>
       <li>No selling, renting or sharing of personal data: none is received to share.</li>
       <li>No location data: Latent doesn't read GPS coordinates from your photos.</li>
+      <li>No face recognition: people are tagged by hand, and nothing about faces is detected or stored.</li>
       <li>No full-resolution photo is ever sent to any model, on-device or otherwise.</li>
     </ul>
 
@@ -116,13 +120,13 @@
     <p>Because the catalog sits in plain files on your own drive, you control it directly:</p>
     <ul>
       <li><strong>Read it</strong>: <code>_catalog/</code> is plain text, readable without Latent.</li>
-      <li><strong>Delete it</strong>: remove the <code>_catalog/</code> folder to delete a library's catalog. Deleting the app removes its local index, cache and settings. A stored API key can be removed in Settings.</li>
-      <li><strong>Keep it local</strong>: use only Apple Intelligence or local models, and nothing is ever sent off your Mac.</li>
+      <li><strong>Delete it</strong>: remove the <code>_catalog/</code> folder to delete a library's catalog. Deleting the app removes its local index, cache and settings.</li>
+      <li><strong>Keep it local</strong>: use Apple Intelligence, or models that Ollama or LM Studio runs on this Mac, and nothing is ever sent off it.</li>
     </ul>
     <p>There is no request to make of the developer to exercise these, because there is no copy of your data to request.</p>
 
     <h2>Changes to this policy</h2>
-    <p>If this policy changes, the date at the top of the page changes with it. If a future version adds another cloud provider or any other feature that sends data off your Mac, this policy will be updated first to say exactly what it sends and when, and that feature will need the same explicit confirmation as the Claude option does now.</p>
+    <p>If this policy changes, the date at the top of the page changes with it. If a future version adds a cloud model or any other feature that sends data off your Mac, this policy will be updated first to say exactly what it sends and when, and that feature will ask for your explicit confirmation before it sends anything.</p>
 
     <h2>Contact</h2>
     <p>Questions about this policy can go to <a href="mailto:tan.sharma+latentsupport@hotmail.com">tan.sharma+latentsupport@hotmail.com</a>, or via the <a href="./support.html">support page</a>.</p>
